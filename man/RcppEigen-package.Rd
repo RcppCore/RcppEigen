@@ -38,6 +38,6 @@ Rcpp/Eigen bridge
   Douglas Bates and Dirk Eddelbuettel (2013). Fast and Elegant Numerical
   Linear Algebra Using the \pkg{RcppEigen} Package. \emph{Journal of
     Statistical Software}, \bold{52(5)}, 1-24.
-  URL http://www.jstatsoft.org/v52/i05/.
+  URL https://www.jstatsoft.org/v52/i05/.
 }
 \keyword{ package }
