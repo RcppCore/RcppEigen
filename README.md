@@ -62,7 +62,7 @@ post](https://gallery.rcpp.org/articles/eigen-eigenvalues/) for details.
 
 ### Status
 
-The package is mature and under acthttps://libeigen.gitlab.io/ive development, following the
+The package is mature and under active development, following the
 [Eigen](https://libeigen.gitlab.io/) release cycle.
 
 ### Documentation
