@@ -3,6 +3,31 @@
 \newcommand{\ghpr}{\href{https://github.com/RcppCore/RcppEigen/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/RcppCore/RcppEigen/issues/#1}{##1}}
 
+\section{Changes in RcppEigen version 0.5.0.1-1 (2026-11-23)}{
+  \itemize{
+    \item This releases catches up to Eigen 5.0.x upstream, and this required a
+    significant amount of coordination (\ghit{143})
+    \item Fifty dependent packages received pull requests or patches (\ghit{151})
+    \item Eigen Upstream Changes
+    \itemize{
+      \item Upgrade to Eigen 5.0.0 (Dirk in \ghpr{148} closing \ghit{143})
+      \item Upgrade to Eigen 5.0.1 (Dirk in \ghpr{150} closing \ghit{149})
+      \item Apply two more commits submitted upstream (Steve Bronder in \ghpr{152})
+    }
+    \item RcppEigen Packaging Changes
+    \itemize{
+      \item Multiple updates to continunous integration, coverage support and README.md
+      \item Rewritten (and generally enabled) OpenMP support (Dirk in \ghpr{145}
+      addressing \ghit{144})
+      \item Added explicit checks for OpenMP viability on macOS (Dirk in \ghpr{146})
+      \item Additional fixes for \pkg{stan} and \pkg{StanHeaders} (Dirk in
+      \ghpr{153})
+      \item Switch to \code{Rcpp::asis} vignette builder along with minor
+      vignette updates
+    }
+  }
+}
+
 \section{Changes in RcppEigen version 0.3.4.0.2 (2024-08-23)}{
   \itemize{
     \item Correct two typos in the ORCID tag

@@ -25,7 +25,7 @@ and solutions of linear systems. Its performance on many algorithms is comparabl
 some of the best implementations based on `Lapack` and level-3 `BLAS`.
 
 RcppEigen provides an interface from R to and from [Eigen](https://libeigen.gitlab.io/) by
-using the facilities offered by the [Rcpp](http://dirk.eddelbuettel.com/code/rcpp.html)
+using the facilities offered by the [Rcpp](https://dirk.eddelbuettel.com/code/rcpp.html)
 package for seamless R and C++ integration.
 
 ### Examples

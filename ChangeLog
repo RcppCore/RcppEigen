@@ -1,3 +1,16 @@
+2026-11-23  Dirk Eddelbuettel  <edd@debian.org>
+
+	* DESCRIPTION (Version, Date): CRAN Release 0.5.0.1-1
+	* configure.ac: Idem
+	* configure: Idem
+	* inst/NEWS.Rd: Idem
+
+	* vignettes/RcppEigen-Introduction.pdf: Re-rendered following
+	one-char correction in .bib file
+
+	* inst/include/Eigen/src/Core/util/ReenableStupidWarnings.h:
+	Comment-out two conditional #pragma definitions
+
 2026-11-22  Dirk Eddelbuettel  <edd@debian.org>
 
 	* man/fastLm.Rd: Use https URL
@@ -630,7 +643,7 @@
 2016-04-28  James Joseph Balamuta <balamut2@illinois.edu>
 
 	* inst/include/RcppEigenWrap.h: Added an exporter class for
-	Map::RowVectorX<t> per http://stackoverflow.com/questions/36920689/
+	Map::RowVectorX<t> per https://stackoverflow.com/questions/36920689/
 	* inst/include/unitTests/runit.RcppEigen.R: Added row exporter unit
 	test.
 

@@ -3,7 +3,7 @@
 ##
 ##  'Rcpp' Integration for the 'Eigen' Templated Linear Algebra Library
 ##
-##  Copyright (C) 2025-2926  Dirk Eddelbuettel
+##  Copyright (C) 2025-2026  Dirk Eddelbuettel
 ##
 ##  Licensed under GPL-2 or later
 
@@ -15,7 +15,7 @@
 AC_PREREQ([2.69])
 
 ## Process this file with autoconf to produce a configure script.
-AC_INIT([RcppEigen],[0.4.9.9-2],[edd@debian.org])
+AC_INIT([RcppEigen],[0.5.0.1-1],[edd@debian.org])
 
 ## Set R_HOME, respecting an environment variable if one is set
 : ${R_HOME=$(R RHOME)}
