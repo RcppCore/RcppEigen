@@ -1,6 +1,6 @@
 #!/usr/bin/r -t
 #
-# Copyright (C) 2011 - 2021  Douglas Bates, Dirk Eddelbuettel and Romain Francois
+# Copyright (C) 2011-2026  Douglas Bates, Dirk Eddelbuettel and Romain Francois
 #
 # This file is part of RcppEigen
 #
@@ -71,6 +71,23 @@ vec <- predict(flm, newdata=NULL)
 expect_equal(vec, fitted(flm))
 
 ## also generate summary
+flmsum <- summary(flm)
+fitsum <- summary(fit)
+expect_equal(flmsum$coef, fitsum$coef)
+expect_equal(length(flmsum), 12)
+
+## for good measure, same without intercept
+flm <- fastLm(log(Volume) ~ log(Girth) - 1, data=trees)
+fit <- lm(log(Volume) ~ log(Girth) - 1, data=trees)
+expect_equal(flm$coefficients, coef(fit), info="fastLm.formula.coef")
+expect_equal(as.numeric(flm$se), as.numeric(coef(summary(fit))[,2]), info="fastLm.formula.stderr")
+expect_stdout(print(flm))
+expect_stdout(print(summary(flm)))
+vec <- predict(flm, newdata=data.frame(Girth=c(1,2,3), Volume=c(2,3,4)))
+expect_equal(class(vec), "numeric")
+expect_equal(length(vec), 3L)
+vec <- predict(flm, newdata=NULL)
+expect_equal(vec, fitted(flm))
 flmsum <- summary(flm)
 fitsum <- summary(fit)
 expect_equal(flmsum$coef, fitsum$coef)

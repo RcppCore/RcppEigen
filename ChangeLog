@@ -1,3 +1,7 @@
+2026-12-04  Dirk Eddelbuettel  <edd@debian.org>
+
+	* inst/tinytest/test_fastLm.R: Add variant without intercept
+
 2026-11-23  Dirk Eddelbuettel  <edd@debian.org>
 
 	* DESCRIPTION (Version, Date): CRAN Release 0.5.0.1-1
