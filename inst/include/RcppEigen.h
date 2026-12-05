@@ -1,8 +1,7 @@
-// -*- mode: C++; c-indent-level: 4; c-basic-offset: 4; tab-width: 8 -*-
-//
+
 // RcppEigen.h: Rcpp/Eigen glue
 //
-// Copyright (C)      2011 Douglas Bates, Dirk Eddelbuettel and Romain Francois
+// Copyright (C)  2011-2026  Douglas Bates, Dirk Eddelbuettel and Romain Francois
 //
 // This file is part of RcppEigen.
 //
@@ -21,6 +20,13 @@
 
 #ifndef RcppEigen__RcppEigen__h
 #define RcppEigen__RcppEigen__h
+
+// Cf issue #142, and possible escalation to error in a release from now
+#if defined(Rcpp_hpp) && !defined(COMPILING_RCPPEIGEN)
+    // not making this an error yet
+    //#error "The file 'Rcpp.h' should not be included. Please correct to include only 'RcppEigen.h'."
+    #pragma message "The file 'Rcpp.h' should not be included. Please correct to include only 'RcppEigen.h'. See issue #142 for details."
+#endif
 
 #include <RcppEigenForward.h>
 #include <Rcpp.h>

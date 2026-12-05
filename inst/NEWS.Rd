@@ -3,6 +3,13 @@
 \newcommand{\ghpr}{\href{https://github.com/RcppCore/RcppEigen/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/RcppCore/RcppEigen/issues/#1}{##1}}
 
+\section{Changes in RcppEigen version 0.5.0.1-1.1 (2026-12-05)}{
+  \itemize{
+    \item If Rcpp.h was included before RcppEigen.h, a message pragma notes
+    that this is better avoided; plan to upgrade to error after 12 month or more
+  }
+}
+
 \section{Changes in RcppEigen version 0.5.0.1-1 (2026-11-23)}{
   \itemize{
     \item This releases catches up to Eigen 5.0.x upstream, and this required a

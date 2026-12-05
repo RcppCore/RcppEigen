@@ -1,5 +1,8 @@
 2026-12-05  Dirk Eddelbuettel  <edd@debian.org>
 
+	* inst/include/RcppEigen.h: If Rcpp.h has been included already,
+	display '#pragma message' discouraging this
+
 	* DESCRIPTION (Suggests): Shorten by removing 'inline' and
 	'microbenchmark' which are not used directly
 
