@@ -21,10 +21,16 @@
 #ifndef RcppEigen__RcppEigen__h
 #define RcppEigen__RcppEigen__h
 
-// Cf issue #142, and possible escalation to error in a release from now
+// Cf issue #142, and possible escalation to error in a future release
+//
+// Initial checks in Dec 2026 reveal a large number of package effected
+// so this will remain a message-only (and not an error) for some time
 #if defined(Rcpp_hpp) && !defined(COMPILING_RCPPEIGEN)
-    // not making this an error yet
-    //#error "The file 'Rcpp.h' should not be included. Please correct to include only 'RcppEigen.h'."
+    // Switch from '#pragma message' to 'error' to let compilation fail
+    // and halt but see preceding paragraph for contect. We will give
+    // packages (a lot of) time to adjust, likely a year or two at least.
+    //
+    //#error "The file 'Rcpp.h' should not be included. Please correct to include only 'RcppEigen.h'. See issue #142 for details."
     #pragma message "The file 'Rcpp.h' should not be included. Please correct to include only 'RcppEigen.h'. See issue #142 for details."
 #endif
 
