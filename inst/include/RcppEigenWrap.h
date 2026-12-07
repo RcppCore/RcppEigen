@@ -75,9 +75,9 @@ namespace Rcpp{
             default:
                 throw std::invalid_argument("RTYPE not matched in conversion to sparse matrix");
             }
-            if(!object.isCompressed() && 
-               object.outerIndexPtr()[object.outerSize()] != object.nonZeros()) {
-                throw std::invalid_argument("Eigen::SparseMatrix is in uncompressed mode and cannot be converted to a dgCMatrix; call its makeCompressed() method first.");
+            if (!object.isCompressed() && object.outerIndexPtr()[object.outerSize()] != object.nonZeros()) {
+                throw std::invalid_argument("Eigen::SparseMatrix is in uncompressed mode and cannot be "
+                                            "converted to a dgCMatrix; call its makeCompressed() method first.");
             }
             S4           ans(klass);
             const int    nnz = object.nonZeros();
