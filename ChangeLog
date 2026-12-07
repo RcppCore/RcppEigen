@@ -6,8 +6,15 @@
 
 	* inst/tinytest/cpp/sparse.cpp: Add some uncompressed cases
 	* inst/tinytest/test_sparse.R: Add tests for uncompressed cases
+  
+2026-12-06  Dirk Eddelbuettel  <edd@debian.org>
+
+	* inst/include/RcppEigen.h: Refined message shown when Rcpp.h
+	included
 
 2026-12-05  Dirk Eddelbuettel  <edd@debian.org>
+
+	* DESCRIPTION (Version, Date): Roll micro version 0.5.0.1-1.1
 
 	* inst/include/RcppEigen.h: If Rcpp.h has been included already,
 	display '#pragma message' discouraging this
