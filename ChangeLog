@@ -1,3 +1,12 @@
+2026-12-07  Perry de Valpine  <pdevalpine@berkeley.edu>
+
+	* inst/include/RcppEigenWrap.h (eigen_wrap_plain_dense): Throw an
+	error when wrapping an uncompressed SparseMatrix whose storage has
+	gaps, which previously produced an invalid dgCMatrix
+
+	* inst/tinytest/cpp/sparse.cpp: Add some uncompressed cases
+	* inst/tinytest/test_sparse.R: Add tests for uncompressed cases
+  
 2026-12-06  Dirk Eddelbuettel  <edd@debian.org>
 
 	* inst/include/RcppEigen.h: Refined message shown when Rcpp.h

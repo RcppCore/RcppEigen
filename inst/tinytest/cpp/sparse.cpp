@@ -1,4 +1,3 @@
-
 #include <RcppEigen.h>
 
 // [[Rcpp::depends(RcppEigen)]]
@@ -99,4 +98,43 @@ Rcpp::List sparseCholesky(Rcpp::List input) {
                               Rcpp::Named("rows")  = double(ff.rows()),
                               Rcpp::Named("cols")  = double(ff.cols()));
 
+}
+
+// The next four cases test the error-trap in wrap() for sparse matrices in
+// uncompressed internal mode. These tests invoke wrap by assigning to a List,
+// because in other kinds of examples it is easy to trigger a copy, which
+// would also put the sparse matrix into compressed mode and defeat the purpose of the test.
+
+// [[Rcpp::export]]
+Rcpp::List wrapSparseFilledDiag(Eigen::SparseMatrix<double> x, bool compress) {
+    for (int i = 0; i < x.rows(); ++i)
+        x.coeffRef(i, i) = 1.; // insertions can leave x in uncompressed mode.
+    if (compress) x.makeCompressed();
+    return Rcpp::List::create(Rcpp::Named("m") = x);
+}
+
+// [[Rcpp::export]]
+Rcpp::List wrapSparseReservedEmpty() {
+    Eigen::SparseMatrix<double> mm(3, 3);
+    mm.reserve(Eigen::VectorXi::Constant(3, 2)); // reserving can leave mm in uncompressed mode.
+    return Rcpp::List::create(Rcpp::Named("m") = mm);
+}
+
+// Reserving and then inserting exactly the right number of entries can
+// leave mm in uncompressed mode, but with valid layout, so this is not error-trapped.
+// [[Rcpp::export]]
+Rcpp::List wrapSparseUncompressedFull() {
+    Eigen::SparseMatrix<double> mm(3, 3);
+    mm.reserve(Eigen::VectorXi::Constant(3, 1));
+    for (int j = 0; j < 3; ++j)
+        mm.insert(2 - j, j) = j + 1.;
+    return Rcpp::List::create(Rcpp::Named("m") = mm);
+}
+
+// [[Rcpp::export]]
+Rcpp::List wrapSparseSetZero() {
+    Eigen::SparseMatrix<double> mm(3, 3);
+    mm.insert(0, 0) = 1.;
+    mm.setZero(); // setZero() can leave mm in uncompressed mode, but with valid layout.
+    return Rcpp::List::create(Rcpp::Named("m") = mm);
 }

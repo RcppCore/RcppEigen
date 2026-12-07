@@ -134,3 +134,22 @@ rr <- sparseCholesky(KNex)
 expect_equal(rr[[1]],
              as.vector(solve(crossprod(KNex[[1]]), crossprod(KNex[[1]], KNex[[2]])), mode="numeric"),
              info = "Cholmod solution")
+
+#test.wrapSparse.uncompressed.R <- function() {
+A <- sparseMatrix(i = c(1, 1, 3), j = c(2, 3, 3), x = c(3, 4, 2), dims = c(3, 3))
+expect_error(wrapSparseFilledDiag(A, FALSE), "uncompressed",
+             info = "wrap of uncompressed SparseMatrix with gaps")
+rr <- A
+diag(rr) <- 1
+expect_equal(wrapSparseFilledDiag(A, TRUE)$m, rr,
+             info = "wrap of SparseMatrix compressed after inserts")
+expect_error(wrapSparseReservedEmpty(), "uncompressed",
+             info = "wrap of uncompressed SparseMatrix with reserved space but no entries")
+
+#test.wrapSparse.uncompressed.contiguous.R <- function() {
+rr <- sparseMatrix(i = 3:1, j = 1:3, x = c(1, 2, 3), dims = c(3, 3))
+expect_equal(wrapSparseUncompressedFull()$m, rr,
+             info = "wrap of uncompressed SparseMatrix with full columns")
+rr <- sparseMatrix(i = integer(0), j = integer(0), x = numeric(0), dims = c(3, 3))
+expect_equal(wrapSparseSetZero()$m, rr,
+             info = "wrap of uncompressed SparseMatrix after setZero")
