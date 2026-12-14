@@ -22,7 +22,7 @@ if(require("microbenchmark", character=TRUE, quietly=TRUE)){
     ## column-pivoted QR decomposition - similar to lm.fit
     exprs["PivQR"] <- alist(RcppEigen::fastLmPure(mm, y, 0L))
     ## LDLt Cholesky decomposition with rank detection
-    exprs["LDLt"] <- alist(RcppEigen::fastLmPure(mm, y, 2L))
+    exprs["LDLt"] <- alist(RcppEigen::fastLmPure(mm, y, 3L))
     ## SVD using the Lapack subroutine dgesdd and Eigen support
     exprs["GESDD"] <- alist(RcppEigen::fastLmPure(mm, y, 6L))
     ## SVD (the JacobiSVD class from Eigen)
@@ -36,7 +36,7 @@ if(require("microbenchmark", character=TRUE, quietly=TRUE)){
     ## Unpivoted  QR decomposition
     exprs["QR"] <- alist(RcppEigen::fastLmPure(mm, y, 1L))
     ## LLt Cholesky decomposition
-    exprs["LLt"] <- alist(RcppEigen::fastLmPure(mm, y, 3L))
+    exprs["LLt"] <- alist(RcppEigen::fastLmPure(mm, y, 2L))
 
     if (suppressMessages(require("RcppArmadillo", character=TRUE, quietly=TRUE))) {
         exprs["arma"] <- alist(RcppArmadillo::fastLmPure(mm, y))

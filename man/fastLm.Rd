@@ -35,9 +35,11 @@ fastLm(X, \dots)
   \item{method}{an integer scalar with value 0 for the column-pivoted QR
     decomposition, 1 for the unpivoted QR decomposition, 2 for the LLT
     Cholesky, 3 for the LDLT Cholesky, 4 for the Jacobi singular value
-    decomposition (SVD) and 5 for a method based on the
+    decomposition (SVD), 5 for a method based on the
     eigenvalue-eigenvector decomposition of
-    \eqn{\mathbf{X}^\prime\mathbf{X}}{X'X}.  Default is zero.}
+    \eqn{\mathbf{X}^\prime\mathbf{X}}{X'X}, and 6 for the SVD using the
+    LAPACK routine \code{dgesdd}.  Method 6 requires at least as many rows
+    as columns in \code{X}.  Default is zero.}
 
   \item{\dots}{not used}
 }

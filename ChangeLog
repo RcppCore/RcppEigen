@@ -1,3 +1,10 @@
+2026-12-14  Mark Colley  <39366189+M-Colley@users.noreply.github.com>
+
+	* inst/examples/lmBenchmark.R: Call methods 2 and 3 for LLt and LDLt,
+	respectively.
+	* man/fastLm.Rd: Document the LAPACK SVD method and its matrix shape
+	requirement.
+
 2026-12-07  Dirk Eddelbuettel  <edd@debian.org>
 
 	* DESCRIPTION (Version, Date): Roll micro version 0.5.0.1-1.2
