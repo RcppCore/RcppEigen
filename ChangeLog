@@ -1,11 +1,11 @@
-2026-12-16  Mark Colley  <39366189+M-Colley@users.noreply.github.com>
+2026-12-16  Mark Colley  <mark.colley@yahoo.de>
 
 	* inst/include/RcppEigenWrap.h (eigen_wrap_plain_dense): Copy dense
 	row-major matrices into explicit column-major storage before wrapping.
 	* inst/tinytest/cpp/wrap-default-row-major.cpp: Add a row-major fixture.
 	* inst/tinytest/test_wrap.R: Check wrapping with the row-major default.
 
-2026-12-14  Mark Colley  <39366189+M-Colley@users.noreply.github.com>
+2026-12-14  Mark Colley  <mark.colley@yahoo.de>
 
 	* inst/examples/lmBenchmark.R: Call methods 2 and 3 for LLt and LDLt,
 	respectively.
