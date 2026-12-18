@@ -41,11 +41,13 @@ namespace Rcpp{
                 Rcpp::stop("array dimensions cannot exceed INT_MAX");   // #nocov
             }
             R_xlen_t size = m * n;
+            // R uses column-major storage. A single row needs no reordering.
             typename Eigen::internal::conditional<
-                T::IsRowMajor,
+                T::IsRowMajor && T::RowsAtCompileTime != 1,
                 Eigen::Matrix<typename T::Scalar,
                               T::RowsAtCompileTime,
-                              T::ColsAtCompileTime>,
+                              T::ColsAtCompileTime,
+                              Eigen::ColMajor>,
                 const T&>::type objCopy(obj);
             SEXP ans = PROTECT(::Rcpp::wrap(objCopy.data(),
                                             objCopy.data() + size));
