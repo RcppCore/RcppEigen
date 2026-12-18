@@ -88,11 +88,13 @@ expect_equal(unlist(res), rep.int(5, 6L))
 
 Rcpp::sourceCpp("cpp/wrap-default-row-major.cpp")
 res <- wrap_default_row_major()
-expected <- matrix(as.numeric(1:6), nrow = 2L, byrow = TRUE)
-expect_identical(res$matrix, expected)
+row_expected <- matrix(as.numeric(1:6), nrow = 2L, byrow = TRUE)
+expect_identical(res$matrix, row_expected)
 expect_identical(res$row, matrix(as.numeric(7:9), nrow = 1L))
 expect_identical(res$column, as.numeric(10:12))
-expect_identical(res$col_major, expected)
+col_expected <- matrix(as.numeric(1:6), nrow = 2L, byrow = FALSE)
+expect_identical(res$col_major, col_expected)
+expect_identical(res$row_major, res$matrix)
 
 
 ## CI systems may have limited memory, and CRAN may not like us creating multi-gb objects
