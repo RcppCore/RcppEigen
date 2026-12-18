@@ -1,3 +1,7 @@
+2026-12-18  Dirk Eddelbuettel  <edd@debian.org>
+
+	* DESCRIPTION (Version, Date): Roll micro version to 0.5.0.1-1.3
+
 2026-12-17  Dirk Eddelbuettel  <edd@debian.org>
 
 	* inst/tinytest/cpp/wrap-default-row-major.cpp: Initialise test
@@ -20,7 +24,7 @@
 
 2026-12-07  Dirk Eddelbuettel  <edd@debian.org>
 
-	* DESCRIPTION (Version, Date): Roll micro version 0.5.0.1-1.2
+	* DESCRIPTION (Version, Date): Roll micro version to 0.5.0.1-1.2
 
 2026-12-07  Perry de Valpine  <pdevalpine@berkeley.edu>
 
@@ -38,7 +42,7 @@
 
 2026-12-05  Dirk Eddelbuettel  <edd@debian.org>
 
-	* DESCRIPTION (Version, Date): Roll micro version 0.5.0.1-1.1
+	* DESCRIPTION (Version, Date): Roll micro version to 0.5.0.1-1.1
 
 	* inst/include/RcppEigen.h: If Rcpp.h has been included already,
 	display '#pragma message' discouraging this
