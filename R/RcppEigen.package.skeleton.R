@@ -32,7 +32,9 @@ RcppEigen.package.skeleton <- function(name= "anRpackage", list = character(),
         fake <- FALSE
     }
 
-    haveKitten <- requireNamespace("pkgKitten", quietly=TRUE)
+    ## kitten() cannot take objects or code files from the caller
+    haveKitten <- requireNamespace("pkgKitten", quietly=TRUE) &&
+        !length(list) && !length(code_files)
     skelFunUsed <- ifelse(haveKitten, pkgKitten::kitten, package.skeleton)
     skelFunName <- ifelse(haveKitten, "kitten", "package.skeleton")
     message("\nCalling ", skelFunName, " to create basic package.")
@@ -48,9 +50,8 @@ RcppEigen.package.skeleton <- function(name= "anRpackage", list = character(),
             call[["list"]] <- "Rcpp.fake.fun"
         }
     } else {
-        if (force) {
-            call[["force"]] <- NULL
-        }
+        ## kitten() does not have these arguments of package.skeleton()
+        call[c("list", "environment", "force", "code_files")] <- NULL
     }
 
     tryCatch(eval(call, envir = env),
