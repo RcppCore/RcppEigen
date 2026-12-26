@@ -99,6 +99,10 @@ fastLm.formula <- function(formula, data=list(), method = 0L, ...) {
     ## I think this is redundant.  The formula is available as res$call$formula
     res$formula <- formula
     res$intercept <- attr(attr(mf, "terms"), "intercept")
+    ## for predict(); as attributes they leave the list components unchanged
+    attr(res, "terms") <- attr(mf, "terms")
+    attr(res, "xlevels") <- .getXlevels(attr(mf, "terms"), mf)
+    attr(res, "contrasts") <- attr(X, "contrasts")
     res
 }
 
@@ -106,7 +110,12 @@ predict.fastLm <- function(object, newdata=NULL, ...) {
     if (is.null(newdata)) {
         y <- fitted(object)
     } else {
-        if (!is.null(object$formula)) {
+        tt <- attr(object, "terms")
+        if (!is.null(tt)) {                         # as in predict.lm()
+            tt <- delete.response(tt)
+            mf <- model.frame(tt, newdata, na.action = na.pass, xlev = attr(object, "xlevels"))
+            x <- model.matrix(tt, mf, contrasts.arg = attr(object, "contrasts"))
+        } else if (!is.null(object$formula)) {      # fit from an earlier version
             x <- model.matrix(object$formula, newdata)
         } else {
             x <- newdata			# #nocov
