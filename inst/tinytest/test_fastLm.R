@@ -76,6 +76,15 @@ fitsum <- summary(fit)
 expect_equal(flmsum$coef, fitsum$coef)
 expect_equal(length(flmsum), 12)
 
+## predict() builds the design matrix for newdata as predict.lm() does
+dat <- data.frame(x = c(2, 4, 3, 7, 6, 9, 8, 12, 11, 13), g = rep(c("a", "b"), 5))
+dat$y <- c(3, 6, 4, 9, 7, 13, 10, 15, 14, 18)
+new <- data.frame(x = c(3, NA, 8), g = "b")
+for (f in list(y ~ x + g, y ~ poly(x, 2), y ~ scale(x))) {
+    expect_equal(predict(fastLm(f, dat), newdata = new),
+                 unname(predict(lm(f, dat), newdata = new)), info = deparse(f))
+}
+
 ## for good measure, same without intercept
 flm <- fastLm(log(Volume) ~ log(Girth) - 1, data=trees)
 fit <- lm(log(Volume) ~ log(Girth) - 1, data=trees)
