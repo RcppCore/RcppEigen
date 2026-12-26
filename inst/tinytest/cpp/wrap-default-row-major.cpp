@@ -23,3 +23,14 @@ Rcpp::List wrap_default_row_major() {
                               Rcpp::Named("col_major") = col_major,
                               Rcpp::Named("row_major") = row_major);
 }
+
+// [[Rcpp::export]]
+Rcpp::List as_default_row_major(SEXP x) {
+    Eigen::MatrixXd matrix = Rcpp::as<Eigen::MatrixXd>(x);
+    Eigen::ArrayXXd array = Rcpp::as<Eigen::ArrayXXd>(x);
+    // element access is independent of the storage order
+    return Rcpp::List::create(Rcpp::Named("matrix_21") = matrix(1, 0),
+                              Rcpp::Named("array_21") = array(1, 0),
+                              Rcpp::Named("matrix") = matrix,
+                              Rcpp::Named("array") = array);
+}
