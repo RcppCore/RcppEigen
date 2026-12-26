@@ -159,7 +159,14 @@ namespace Rcpp{
                     throw ::Rcpp::not_a_matrix();
                 }
                 int* dims_ = INTEGER(dims);
-                T result( dims_[0], dims_[1] );
+                // R uses column-major storage. A row-major T is converted on return.
+                typename Eigen::internal::conditional<
+                    T::IsRowMajor,
+                    Eigen::Matrix<value_type,
+                                  Eigen::Dynamic,
+                                  Eigen::Dynamic,
+                                  Eigen::ColMajor>,
+                    T>::type result( dims_[0], dims_[1] );
                 value_type *data = result.data();
                 ::Rcpp::internal::export_indexing<value_type*, value_type>( object, data );
                 return result ;

@@ -96,6 +96,14 @@ col_expected <- matrix(as.numeric(1:6), nrow = 2L, byrow = FALSE)
 expect_identical(res$col_major, col_expected)
 expect_identical(res$row_major, res$matrix)
 
+## as<> with a row-major default keeps the layout of the R matrix
+x <- matrix(as.numeric(1:6), nrow = 2L)
+res <- as_default_row_major(x)
+expect_identical(res$matrix_21, 2)
+expect_identical(res$array_21, 2)
+expect_identical(res$matrix, x)
+expect_identical(res$array, x)
+
 
 ## CI systems may have limited memory, and CRAN may not like us creating multi-gb objects
 ## so remainer is opt-in
