@@ -111,7 +111,14 @@ predict.fastLm <- function(object, newdata=NULL, ...) {
         } else {
             x <- newdata			# #nocov
         }
-        y <- as.vector(x %*% coef(object))
+        b <- coef(object)
+        ## coefficients dropped for rank deficiency count as zero, as in predict.lm();
+        ## NA fitted values mean that the data had missing or infinite values
+        if (anyNA(b) && !anyNA(fitted(object))) {
+            warning("prediction from rank-deficient fit")
+            b[is.na(b)] <- 0
+        }
+        y <- as.vector(x %*% b)
     }
     y
 }

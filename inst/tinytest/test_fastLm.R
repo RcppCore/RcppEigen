@@ -92,3 +92,12 @@ flmsum <- summary(flm)
 fitsum <- summary(fit)
 expect_equal(flmsum$coef, fitsum$coef)
 expect_equal(length(flmsum), 12)
+
+## predict() with a rank-deficient model matrix
+X <- cbind(1, log(trees$Girth), 2 * log(trees$Girth))
+fit <- fastLm(X, log(trees$Volume))
+expect_warning(predict(fit, newdata = X[1:3, ]), "rank-deficient")
+expect_equal(suppressWarnings(predict(fit, newdata = X[1:3, ])), fitted(fit)[1:3])
+## a missing value in the data still gives NA
+X[2, 2] <- NA
+expect_true(all(is.na(predict(fastLm(X, log(trees$Volume)), newdata = X[3:5, ]))))
